@@ -29,7 +29,7 @@ func HasAdminRight(impersonate string, kind string, id string) error {
 	if Config.PermissionsViewUrl == "" {
 		return nil
 	}
-	req, err := http.NewRequest("HEAD", Config.PermissionsViewUrl + "/v3/resources/"+url.QueryEscape(kind)+"/"+url.QueryEscape(id)+"?rights=a", nil)
+	req, err := http.NewRequest("HEAD", Config.PermissionsViewUrl+"/v3/resources/"+url.QueryEscape(kind)+"/"+url.QueryEscape(id)+"?rights=a", nil)
 	if err != nil {
 		debug.PrintStack()
 		return err
